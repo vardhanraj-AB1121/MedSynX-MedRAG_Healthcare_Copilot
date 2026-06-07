@@ -1,0 +1,485 @@
+🔹 5.1 Text Embedding Representation (Sentence Transformers)
+
+You use:
+
+SentenceTransformer("multi-qa-mpnet-base-dot-v1")
+
+✅ What to write
+
+Each input query 
+𝑞
+q is mapped to a dense vector:
+
+𝑞
+=
+𝑓embed(𝑞),
+𝑞
+∈
+𝑅
+𝑑
+q=f
+embed
+	​
+
+(q),q∈R
+d
+
+Where:
+
+𝑓
+embed
+f
+embed
+	​
+
+ is a pretrained transformer encoder
+
+𝑑
+d is embedding dimension (e.g., 768)
+
+✅ Normalization (VERY IMPORTANT)
+
+You normalize embeddings before FAISS:
+
+𝑞
+^
+=
+𝑞
+∥
+𝑞
+∥
+2
+q
+^
+	​
+
+=
+∥q∥
+2
+	​
+
+q
+	​
+
+
+This ensures cosine similarity works correctly.
+
+✅ This is real math you actually use.
+
+🔹 5.2 Similarity Search using FAISS (Vector Retrieval)
+
+FAISS performs Approximate Nearest Neighbor Search.
+
+✅ Similarity Function
+
+Cosine similarity between query and document embedding:
+
+sim
+(
+𝑞
+,
+𝑑
+𝑖
+)
+=
+𝑞
+⋅
+𝑑
+𝑖
+∥
+𝑞
+∥
+∥
+𝑑
+𝑖
+∥
+sim(q,d
+i
+	​
+
+)=
+∥q∥∥d
+i
+	​
+
+∥
+q⋅d
+i
+	​
+
+	​
+
+
+Since vectors are normalized:
+
+sim
+(
+𝑞
+,
+𝑑
+𝑖
+)
+=
+𝑞
+⋅
+𝑑
+𝑖
+sim(q,d
+i
+	​
+
+)=q⋅d
+i
+	​
+
+
+FAISS retrieves top-
+𝑘
+k documents:
+
+𝐷
+𝑘
+=
+arg
+⁡
+max
+⁡
+𝑖
+∈
+𝑁
+sim
+(
+𝑞
+,
+𝑑
+𝑖
+)
+D
+k
+	​
+
+=arg
+i∈N
+max
+	​
+
+sim(q,d
+i
+	​
+
+)
+
+✅ This is core RAG math.
+
+🔹 5.3 Knowledge Graph Reasoning
+
+You load a medical knowledge graph:
+
+Nodes = diseases, symptoms
+
+Edges = relationships (has_symptom, differential_to)
+
+✅ Graph Definition
+𝐺
+=
+(
+𝑉
+,
+𝐸
+)
+G=(V,E)
+
+Where:
+
+𝑉
+V = set of medical entities
+
+𝐸
+⊆
+𝑉
+×
+𝑉
+E⊆V×V
+
+✅ Symptom Expansion
+
+Given a diagnosis node 
+𝑑
+d:
+
+Symptoms
+(
+𝑑
+)
+=
+{
+𝑣
+∣
+(
+𝑑
+,
+𝑣
+)
+∈
+𝐸
+}
+Symptoms(d)={v∣(d,v)∈E}
+
+This improves explainability and reasoning depth.
+
+✅ Simple, clean, and reviewer-approved math.
+
+🔹 5.4 Blood Report Classification (Machine Learning)
+
+You use Random Forest Classifier.
+
+✅ Feature Vector
+
+Blood report is represented as:
+
+𝑥
+=
+[
+𝑥
+1
+,
+𝑥
+2
+,
+…
+,
+𝑥
+𝑛
+]
+x=[x
+1
+	​
+
+,x
+2
+	​
+
+,…,x
+n
+	​
+
+]
+
+Where each 
+𝑥
+𝑖
+x
+i
+	​
+
+ is a lab parameter:
+
+Hb, WBC, Platelets, CRP, etc.
+
+✅ Random Forest Decision
+
+A Random Forest predicts:
+
+𝑦
+^
+=
+mode
+(
+𝑇
+1
+(
+𝑥
+)
+,
+𝑇
+2
+(
+𝑥
+)
+,
+…
+,
+𝑇
+𝑚
+(
+𝑥
+)
+)
+y
+^
+	​
+
+=mode(T
+1
+	​
+
+(x),T
+2
+	​
+
+(x),…,T
+m
+	​
+
+(x))
+
+Where:
+
+𝑇
+𝑖
+T
+i
+	​
+
+ are decision trees
+
+𝑚
+m = number of trees
+
+✅ You can also mention probability:
+
+𝑃
+(
+𝑦
+∣
+𝑥
+)
+=
+1
+𝑚
+∑
+𝑖
+=
+1
+𝑚
+𝑃
+𝑖
+(
+𝑦
+∣
+𝑥
+)
+P(y∣x)=
+m
+1
+	​
+
+i=1
+∑
+m
+	​
+
+P
+i
+	​
+
+(y∣x)
+🔹 5.5 Hybrid Diagnosis Fusion (IMPORTANT)
+
+This is where your originality lies.
+
+You combine:
+
+FAISS text diagnosis
+
+Blood ML diagnosis
+
+✅ Weighted Decision Fusion
+
+You already discussed weighting like 70–30.
+
+You can formalize it as:
+
+𝑆
+final
+=
+𝛼
+𝑆
+blood
++
+(
+1
+−
+𝛼
+)
+𝑆
+text
+S
+final
+	​
+
+=αS
+blood
+	​
+
++(1−α)S
+text
+	​
+
+
+Where:
+
+𝛼
+∈
+[
+0
+,
+1
+]
+α∈[0,1]
+
+Blood is given higher weight when available
+
+Final diagnosis:
+
+𝑑
+^
+=
+arg
+⁡
+max
+⁡
+𝑑
+𝑆
+final
+(
+𝑑
+)
+d
+^
+=arg
+d
+max
+	​
+
+S
+final
+	​
+
+(d)
+
+✅ This is strong applied research math.
+
+🔹 5.6 LLM as Controlled Generator (VERY IMPORTANT)
+
+You MUST clarify this to avoid rejection.
+
+✅ Statement (with pseudo-math)
+
+The LLM is not used for prediction, only for explanation:
+
+Response
+=
+LLM
+(
+Diagnosis
+,
+Evidence
+,
+Constraints
+)
+Response=LLM(Diagnosis,Evidence,Constraints)
+
+Where constraints prevent hallucination.
+
+✅ This makes your system clinically safe.

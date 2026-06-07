@@ -1,0 +1,102 @@
+# ---- Python ----
+__pycache__/
+*.py[cod]
+*$py.class
+*.pyo
+*.pyd
+.Python
+*.egg
+*.egg-info/
+dist/
+build/
+eggs/
+parts/
+var/
+sdist/
+develop-eggs/
+.installed.cfg
+lib/
+lib64/
+
+# ---- Virtual Environments ----
+venv/
+.venv/
+env/
+.env/
+ENV/
+env.bak/
+venv.bak/
+
+# ---- Environment Variables & Secrets ----
+.env
+.env.local
+.env.*.local
+*.secret
+secrets.json
+config_local.py
+
+# ---- API Keys (CRITICAL — never commit) ----
+src/llm_wrapper.py
+check_models.py
+
+# ---- Large Data & Model Files ----
+embeddings/embeddings.npy
+embeddings/medrag_index.faiss
+embeddings/metadata.csv
+
+data/processed/ddxplus_50k.csv
+data/raw/Blood_samples_dataset_balanced.csv
+data/raw/blood_samples_dataset_test.csv
+data/raw/release_conditions.json
+data/raw/release_evidences.json
+
+data/kg/medrag_kg.gexf
+data/kg/medrag_kg.graphml
+data/kg/medrag_edges.csv
+
+# ---- Jupyter Notebooks ----
+.ipynb_checkpoints/
+*.ipynb
+
+# ---- OS & Editor ----
+.DS_Store
+.DS_Store?
+._*
+.Spotlight-V100
+.Trashes
+ehthumbs.db
+Thumbs.db
+
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# ---- Logs ----
+*.log
+logs/
+*.out
+
+# ---- Coverage & Tests ----
+.coverage
+htmlcov/
+.pytest_cache/
+.tox/
+nosetests.xml
+coverage.xml
+*.cover
+.hypothesis/
+
+# ---- Streamlit ----
+.streamlit/secrets.toml
+
+# ---- Temporary Files ----
+*.tmp
+*.temp
+tmp/
+temp/
+
+# ---- Package Lock ----
+pip-log.txt
+pip-delete-this-directory.txt
