@@ -190,7 +190,7 @@ MEDSYNX/
 ### Clone the Repository
 
 ```bash
-git clone https://github.com/<vardhanrajt6-pixel>/MedSynX.git
+git clone https://github.com/vardhanrajt6-pixel/MedSynX.git
 cd MedSynX
 ```
 
