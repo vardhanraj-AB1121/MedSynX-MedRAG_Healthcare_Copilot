@@ -190,7 +190,7 @@ MEDSYNX/
 ### Clone the Repository
 
 ```bash
-git clone https://github.com/vardhanrajt6-pixel/MedSynX-MedRAG_Healthcare_Copilot.git
+git clone https://github.com/vardhanraj-AB1121/MedSynX-MedRAG_Healthcare_Copilot.git
 cd MedSynX
 ```
 
